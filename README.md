@@ -17,3 +17,6 @@
 - [Модель интерфейса SysML v2](lab3/ui-prototype.sysml)
 - [Компонентная схема приложения PNG](lab3/system-architecture.png)
 - [Компонентная модель SysML v2](lab3/system-architecture.sysml)
+- [Описание дизайна программного обеспечения (SDD)](sdd/animal-volunteer-aid-sdd.md)
+- [Планы итераций и матрица приоритетов для лабораторной № 4](lab4/iteration-plans.md)
+- [Архитектурные решения (ADR)](adr/0001-modular-monolith-java.md)
