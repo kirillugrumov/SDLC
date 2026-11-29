@@ -1,0 +1,88 @@
+@startuml
+title Диаграмма вариантов использования системы «Лапа рядом»
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype ortho
+skinparam backgroundColor white
+
+actor "Посетитель" as Visitor
+actor "Волонтёр" as Volunteer
+actor "Представитель приюта /\nкоординатор" as Shelter
+actor "Администратор" as Admin
+
+rectangle "Система «Лапа рядом»" {
+  package "Каталог и аккаунт" {
+    usecase "UC-01\nПросмотреть каталог" as UC01
+    usecase "UC-02\nНайти заявку\nпо фильтрам" as UC02
+    usecase "UC-03\nПросмотреть карточку" as UC03
+    usecase "UC-04\nЗарегистрироваться\nили войти" as UC04
+    usecase "UC-05\nУправлять профилем" as UC05
+  }
+
+  package "Организация и заявки" {
+    usecase "UC-06\nОтправить организацию\nна проверку" as UC06
+    usecase "UC-07\nПроверить организацию" as UC07
+    usecase "UC-08\nСоздать или изменить\nзаявку" as UC08
+    usecase "UC-09\nПроверить заявку и\nуправлять её статусом" as UC09
+    usecase "UC-20\nПросмотреть историю\nзаявки" as UC20
+  }
+
+  package "Участие и лист ожидания" {
+    usecase "UC-10\nЗаписаться на помощь" as UC10
+    usecase "UC-11\nВстать в лист ожидания" as UC11
+    usecase "UC-12\nОтказаться от участия" as UC12
+    usecase "UC-13\nОтветить на предложение\nместа" as UC13
+    usecase "UC-14\nСообщить о выполнении" as UC14
+    usecase "UC-17\nПокинуть лист ожидания" as UC17
+  }
+
+  package "Координация и обратная связь" {
+    usecase "UC-15\nПодтвердить результат\nпомощи" as UC15
+    usecase "UC-16\nПросмотреть уведомления" as UC16
+    usecase "UC-18\nПодать жалобу" as UC18
+    usecase "UC-19\nРассмотреть жалобу" as UC19
+  }
+
+  UC11 .> UC10 : <<extend>>\n[свободных мест нет]
+}
+
+' Коммуникационные стрелки направлены от инициирующей роли к функции.
+Visitor --> UC01
+Visitor --> UC02
+Visitor --> UC03
+Visitor --> UC04
+Visitor --> UC18
+
+Volunteer --> UC01
+Volunteer --> UC02
+Volunteer --> UC03
+Volunteer --> UC05
+Volunteer --> UC10
+Volunteer --> UC11
+Volunteer --> UC12
+Volunteer --> UC13
+Volunteer --> UC14
+Volunteer --> UC16
+Volunteer --> UC17
+Volunteer --> UC18
+
+Shelter --> UC01
+Shelter --> UC02
+Shelter --> UC03
+Shelter --> UC05
+Shelter --> UC06
+Shelter --> UC08
+Shelter --> UC09
+Shelter --> UC15
+Shelter --> UC16
+Shelter --> UC20
+
+Admin --> UC07
+Admin --> UC09
+Admin --> UC16
+Admin --> UC19
+Admin --> UC20
+
+@enduml

@@ -1,0 +1,33 @@
+@startuml
+title Диаграмма последовательности: принятие предложения места
+
+skinparam shadowing false
+skinparam backgroundColor white
+autonumber
+
+actor "Волонтёр" as Volunteer
+participant "Экран предложения" as Page
+participant "WaitlistService" as Service
+database "PostgreSQL" as DB
+
+Volunteer -> Page: Нажать «Принять»
+activate Page
+Page -> Service: acceptOffer(offerId, volunteerId)
+activate Service
+
+Service -> DB: Проверить владельца, статус и срок
+DB --> Service: Результат проверки
+
+alt Предложение действительно
+  Service -> DB: Создать участие и отметить ACCEPTED
+  DB --> Service: Участие сохранено
+  Service --> Page: Участие подтверждено
+  Page --> Volunteer: Показать подтверждение
+else Предложение истекло или уже обработано
+  Service --> Page: Вернуть текущий статус
+  Page --> Volunteer: Показать, что предложение недоступно
+end
+
+deactivate Service
+deactivate Page
+@enduml
