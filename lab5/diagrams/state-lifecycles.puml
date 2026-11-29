@@ -1,0 +1,59 @@
+@startuml
+title Диаграммы состояний: заявка и элемент листа ожидания
+
+left to right direction
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam linetype ortho
+
+state "Заявка" as AidRequest {
+  [*] --> Draft : Создание
+  Draft --> Review : Отправить на проверку
+  Draft --> Cancelled : Отменить
+  Review --> Active : Одобрить
+  Review --> Draft : Вернуть на доработку
+  Review --> Cancelled : Отклонить
+
+  Active --> Completed : Все задачи выполнены
+  Active --> Expired : Истёк срок
+  Active --> Cancelled : Отменить
+  Expired --> Draft : Продлить срок
+  Completed --> [*]
+  Cancelled --> [*]
+
+  state "Активна" as Active {
+    [*] --> Published
+    Published --> InProgress : Первая запись волонтёра
+    InProgress --> Published : Все участия отменены
+    state "Опубликована" as Published
+    state "В работе" as InProgress
+  }
+
+  state "Черновик" as Draft
+  state "На проверке" as Review
+  state "Выполнена" as Completed
+  state "Отменена" as Cancelled
+  state "Срок истёк" as Expired
+}
+
+state "Элемент листа ожидания" as WaitlistEntry {
+  [*] --> Waiting : Добавить в очередь
+  Waiting --> Offered : Освободилось место
+  Waiting --> Withdrawn : Покинуть очередь
+  Offered --> Accepted : Принять
+  Offered --> Declined : Отказаться
+  Offered --> ExpiredEntry : Истёк срок
+  Accepted --> [*]
+  Declined --> [*]
+  ExpiredEntry --> [*]
+  Withdrawn --> [*]
+
+  state "Ожидает" as Waiting
+  state "Предложено" as Offered
+  state "Принято" as Accepted
+  state "Отклонено" as Declined
+  state "Истекло" as ExpiredEntry
+  state "Отозвано" as Withdrawn
+}
+
+@enduml
